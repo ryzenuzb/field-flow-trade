@@ -76,30 +76,30 @@ const Navigation = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="bg-background/95 backdrop-blur-sm border-b border-border sticky top-0 z-50 shadow-soft">
+    <nav className="bg-background/95 backdrop-blur-sm border-b border-border sticky top-0 z-50 ">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
+        <div className="flex justify-between items-center h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
             <div className="w-10 h-10 bg-gradient-to-r from-primary to-primary-light rounded-lg flex items-center justify-center">
-              <Sprout className="w-6 h-6 text-white" />
+              <Sprout className="w-6 h-6 text-primary-foreground" />
             </div>
-            <span className="text-2xl font-poppins font-bold gradient-text">
+            <span className="text-xl font-poppins font-semibold text-foreground">
               FarmTrade
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-1">
+          <div className="hidden xl:flex items-center space-x-0.5">
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
                 <Link
                   key={item.name}
                   to={item.href}
-                  className={`px-4 py-2 rounded-lg font-inter font-medium transition-all duration-200 flex items-center space-x-2 ${
+                  className={`px-3 py-2 rounded-xl font-inter font-medium transition-all duration-200 flex items-center space-x-2 ${
                     isActive(item.href)
-                      ? "bg-primary text-white shadow-green"
+                      ? "bg-primary text-primary-foreground shadow-green"
                       : "text-foreground hover:bg-primary/10 hover:text-primary"
                   }`}
                 >
@@ -111,7 +111,7 @@ const Navigation = () => {
           </div>
 
           {/* Desktop Actions */}
-          <div className="hidden md:flex items-center space-x-3">
+          <div className="hidden xl:flex items-center space-x-3">
             <ThemeToggle />
             {isAuthenticated && <NotificationBell userId={userId} />}
             {isFarmer && (
@@ -137,12 +137,12 @@ const Navigation = () => {
           </div>
 
           {/* Mobile menu trigger */}
-          <div className="md:hidden flex items-center gap-2">
+          <div className="xl:hidden flex items-center gap-2">
             <ThemeToggle />
             {isAuthenticated && <NotificationBell userId={userId} />}
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="sm">
+                <Button variant="ghost" size="sm" aria-label="Menyuni ochish">
                   <Menu className="w-5 h-5" />
                 </Button>
               </SheetTrigger>
@@ -150,7 +150,7 @@ const Navigation = () => {
                 <div className="flex flex-col space-y-4 mt-8">
                   <div className="flex items-center space-x-2 pb-4 border-b border-border">
                     <div className="w-8 h-8 bg-gradient-to-r from-primary to-primary-light rounded-lg flex items-center justify-center">
-                      <Sprout className="w-5 h-5 text-white" />
+                      <Sprout className="w-5 h-5 text-primary-foreground" />
                     </div>
                     <span className="text-xl font-poppins font-bold gradient-text">FarmTrade</span>
                   </div>
@@ -164,7 +164,7 @@ const Navigation = () => {
                         onClick={() => setIsOpen(false)}
                         className={`flex items-center space-x-3 px-4 py-3 rounded-lg font-inter font-medium transition-all duration-200 ${
                           isActive(item.href)
-                            ? "bg-primary text-white shadow-green"
+                            ? "bg-primary text-primary-foreground shadow-green"
                             : "text-foreground hover:bg-primary/10 hover:text-primary"
                         }`}
                       >

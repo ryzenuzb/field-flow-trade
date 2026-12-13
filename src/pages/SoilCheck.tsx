@@ -56,7 +56,7 @@ const SoilCheck = () => {
           <Badge className="mb-6 bg-primary/20 text-primary border-primary/30">
             🌱 Soil Check – Tuproq Tahlili
           </Badge>
-          <h1 className="text-4xl lg:text-6xl font-poppins font-bold text-foreground mb-6">
+          <h1 className="text-4xl lg:text-6xl font-poppins font-semibold text-foreground mb-6">
             Yer <span className="gradient-text">Unumdorligini</span> Tekshiring
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
@@ -81,7 +81,7 @@ const SoilCheck = () => {
       {/* How it works */}
       <section className="py-16 bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-poppins font-bold text-center text-foreground mb-12">
+          <h2 className="text-3xl font-poppins font-semibold text-center text-foreground mb-12">
             Qanday ishlaydi?
           </h2>
           <div className="grid md:grid-cols-3 gap-8">
@@ -119,7 +119,7 @@ const SoilCheck = () => {
       {userId && (
         <section className="py-16 bg-muted/30">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 className="text-3xl font-poppins font-bold text-foreground mb-8">
+            <h2 className="text-3xl font-poppins font-semibold text-foreground mb-8">
               Mening So'rovlarim
             </h2>
             <SoilRequestList userId={userId} />

@@ -118,9 +118,9 @@ const AIAssistant = () => {
   };
 
   return (
-    <div className="flex flex-col h-[850px] bg-card rounded-lg border border-border shadow-lg">
+    <div className="ai-workspace">
       {/* Header */}
-      <div className="bg-primary text-primary-foreground px-6 py-4 rounded-t-lg">
+      <div className="bg-secondary/50 text-foreground px-5 sm:px-7 py-5 border-b border-border">
         <div className="flex items-center gap-3">
           <Bot className="h-6 w-6" />
           <div>
@@ -131,11 +131,11 @@ const AIAssistant = () => {
       </div>
 
       {/* Messages */}
-      <ScrollArea className="flex-1 p-6">
+      <ScrollArea className="flex-1 min-h-0 p-4 sm:p-7">
         <div className="space-y-4">
           {messages.length === 0 && (
-            <div className="text-center text-muted-foreground py-12">
-              <Bot className="h-12 w-12 mx-auto mb-4 opacity-50" />
+            <div className="text-center text-muted-foreground py-10 sm:py-16">
+              <Bot className="h-12 w-12 mx-auto mb-5 text-primary" />
               <p className="text-lg font-medium mb-2">Assalomu alaykum!</p>
               <p className="text-sm mb-4">Qishloq xo'jaligi bo'yicha savollaringizni bering</p>
               <div className="bg-muted/50 rounded-lg p-4 max-w-md mx-auto">
@@ -160,7 +160,7 @@ const AIAssistant = () => {
               )}
               
               <div
-                className={`max-w-[80%] rounded-lg px-4 py-3 ${
+                className={`max-w-[80%] rounded-2xl px-4 py-3 ${
                   message.role === 'user'
                     ? 'bg-primary text-primary-foreground'
                     : 'bg-muted text-foreground'
@@ -191,7 +191,7 @@ const AIAssistant = () => {
               <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary flex items-center justify-center">
                 <Bot className="h-5 w-5 text-primary-foreground" />
               </div>
-              <div className="bg-muted rounded-lg px-4 py-3">
+              <div className="bg-muted rounded-2xl px-4 py-3">
                 <div className="flex items-center gap-2">
                   <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
                   <span className="text-sm text-muted-foreground">Tahlil qilinmoqda...</span>
@@ -232,7 +232,7 @@ const AIAssistant = () => {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder={selectedImage ? "Rasm haqida savol yozing yoki bo'sh qoldiring..." : "Savolingizni yozing yoki rasm yuklang..."}
-              className="min-h-[100px] resize-none text-base"
+              className="min-h-[80px] resize-none text-base"
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
                   e.preventDefault();
@@ -261,7 +261,8 @@ const AIAssistant = () => {
               <ImagePlus className="h-4 w-4" />
             </Button>
             <Button 
-              type="submit" 
+              type="submit"
+              aria-label="Yuborish"
               disabled={(!input.trim() && !selectedImage) || isLoading}
               size="icon"
             >

@@ -26,7 +26,7 @@ import NotFound from "./pages/NotFound";
 const queryClient = new QueryClient();
 
 const App = () => (
-  <ThemeProvider defaultTheme="system" storageKey="farmtrade-theme">
+  <ThemeProvider defaultTheme="light" storageKey="farmtrade-theme">
     <QueryClientProvider client={queryClient}>
       <NotificationProvider>
         <Toaster />

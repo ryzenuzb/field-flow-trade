@@ -293,7 +293,7 @@ const Marketplace = () => {
       <div className="section-field border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="text-center space-y-4">
-            <h1 className="text-4xl font-poppins font-bold text-foreground fade-in">
+            <h1 className="text-3xl sm:text-4xl font-poppins font-semibold text-foreground fade-in">
               Fermerlar <span className="gradient-text">Bozori</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto slide-up">
@@ -305,7 +305,7 @@ const Marketplace = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Filters */}
-        <div className="bg-card rounded-xl shadow-soft p-6 mb-8">
+        <div className="bg-card rounded-2xl border border-border shadow-soft p-4 sm:p-6 mb-8">
           <div className="flex flex-col lg:flex-row gap-4">
             {/* Search */}
             <div className="relative flex-1">

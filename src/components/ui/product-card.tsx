@@ -1,4 +1,4 @@
-import { Heart, MapPin, Star, ShoppingCart } from "lucide-react";
+import { Heart, MapPin, Star, ShoppingCart, Sprout } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
@@ -35,17 +35,17 @@ const ProductCard = ({
   onAddToCart,
 }: ProductCardProps) => {
   return (
-    <Card className="product-card group">
-      <div className="relative overflow-hidden rounded-t-xl">
-        <img
+    <Card className="product-card group overflow-hidden">
+      <div className="relative overflow-hidden rounded-t-2xl bg-muted aspect-[4/3]">
+        {image ? <img
           src={image}
           alt={name}
           loading="lazy"
-          className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
-        />
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+        /> : <div className="flex h-full items-center justify-center text-muted-foreground"><Sprout className="w-12 h-12 opacity-30" aria-label="Mahsulot rasmi yo‘q" /></div>}
         
         {/* Category badge */}
-        <Badge className="absolute top-3 left-3 bg-primary text-white">
+        <Badge className="absolute top-3 left-3 bg-card/95 text-primary border-border">
           {category}
         </Badge>
         
@@ -54,34 +54,35 @@ const ProductCard = ({
           variant="ghost"
           size="sm"
           className="absolute top-3 right-3 bg-background/90 hover:bg-background p-2 w-auto h-auto"
+          aria-label="Sevimli belgilash"
           onClick={() => onFavoriteToggle?.(id)}
         >
           <Heart
             className={`w-4 h-4 ${
               isFavorite
-                ? "fill-red-500 text-red-500"
-                : "text-gray-600 hover:text-red-500"
+                ? "fill-destructive text-destructive"
+                : "text-muted-foreground hover:text-destructive"
             }`}
           />
         </Button>
 
         {/* Stock status */}
         {!inStock && (
-          <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-            <span className="text-white font-semibold">Mavjud emas</span>
+          <div className="absolute inset-0 bg-foreground/60 flex items-center justify-center">
+            <span className="text-primary-foreground font-semibold">Mavjud emas</span>
           </div>
         )}
       </div>
 
-      <CardContent className="p-4">
+      <CardContent className="p-5">
         <div className="space-y-3">
           {/* Product name and rating */}
           <div className="flex justify-between items-start">
-            <h3 className="font-poppins font-semibold text-lg text-foreground leading-tight">
+            <h3 className="font-inter font-semibold text-lg text-foreground leading-tight">
               {name}
             </h3>
             <div className="flex items-center space-x-1 flex-shrink-0 ml-2">
-              <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+              <Star className="w-4 h-4 fill-accent-vibrant text-accent-vibrant" />
               <span className="text-sm font-medium text-muted-foreground">
                 {rating}
               </span>

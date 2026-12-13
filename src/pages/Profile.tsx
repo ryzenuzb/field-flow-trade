@@ -131,7 +131,7 @@ const Profile = () => {
         <Card>
           <CardHeader className="space-y-1 pb-6">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-3xl font-bold">Profil</CardTitle>
+              <CardTitle className="text-3xl font-semibold">Profil</CardTitle>
               <Button
                 variant={isEditing ? "default" : "outline"}
                 size="sm"
@@ -226,11 +226,11 @@ const Profile = () => {
 
             <div className="grid grid-cols-2 gap-4 pt-6 border-t">
               <div className="text-center">
-                <p className="text-2xl font-bold text-primary">{orders.length}</p>
+                <p className="text-2xl font-semibold text-primary">{orders.length}</p>
                 <p className="text-sm text-muted-foreground">Buyurtmalar</p>
               </div>
               <div className="text-center">
-                <p className="text-2xl font-bold text-primary">
+                <p className="text-2xl font-semibold text-primary">
                   {orders.filter((o) => o.status === "delivered").length}
                 </p>
                 <p className="text-sm text-muted-foreground">Yetkazilgan</p>

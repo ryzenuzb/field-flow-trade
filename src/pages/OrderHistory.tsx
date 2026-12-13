@@ -222,7 +222,7 @@ const OrderHistory = () => {
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>
-            <h1 className="text-3xl font-poppins font-bold text-foreground">
+            <h1 className="text-3xl font-poppins font-semibold text-foreground">
               Buyurtmalar tarixi
             </h1>
             <p className="text-muted-foreground mt-1">
@@ -237,7 +237,7 @@ const OrderHistory = () => {
               <Card key={i}>
                 <CardContent className="p-6">
                   <div className="flex gap-4">
-                    <Skeleton className="w-24 h-24 rounded-lg" />
+                    <Skeleton className="w-24 h-24 rounded-xl" />
                     <div className="flex-1 space-y-2">
                       <Skeleton className="h-5 w-1/3" />
                       <Skeleton className="h-4 w-1/4" />
@@ -266,7 +266,7 @@ const OrderHistory = () => {
         ) : (
           <div className="space-y-4">
             {orders.map((order) => (
-              <Card key={order.id} className="overflow-hidden hover:shadow-lg transition-shadow">
+              <Card key={order.id} className="overflow-hidden hover:shadow-soft transition-shadow">
                 <CardContent className="p-0">
                   <div className="flex flex-col sm:flex-row">
                     {/* Product Image */}

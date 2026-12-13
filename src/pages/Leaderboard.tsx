@@ -62,7 +62,7 @@ const Leaderboard = () => {
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <div>
-            <h1 className="text-3xl font-poppins font-bold text-foreground flex items-center gap-2">
+            <h1 className="text-3xl font-poppins font-semibold text-foreground flex items-center gap-2">
               <Trophy className="w-7 h-7 text-primary" />
               Fermerlar reytingi
             </h1>

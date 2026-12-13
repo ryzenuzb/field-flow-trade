@@ -262,7 +262,7 @@ const FarmerDashboard = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Navigation Bar */}
-      <div className="bg-white/95 backdrop-blur-sm border-b border-border sticky top-0 z-50 shadow-soft">
+      <div className="bg-card/95 backdrop-blur-sm border-b border-border sticky top-0 z-50 shadow-soft">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-14">
             <div className="flex items-center gap-2">
@@ -290,9 +290,9 @@ const FarmerDashboard = () => {
 
       <div className="section-field border-b border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="flex justify-between items-center">
+          <div className="flex flex-col sm:flex-row gap-5 justify-between sm:items-center">
             <div>
-              <h1 className="text-4xl font-poppins font-bold text-foreground">
+              <h1 className="text-3xl sm:text-4xl font-poppins font-semibold text-foreground">
                 Fermer <span className="gradient-text">Paneli</span>
               </h1>
               <p className="text-lg text-muted-foreground mt-2">
@@ -308,15 +308,17 @@ const FarmerDashboard = () => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="mb-8"><WeatherWidget /></div>
-        <div className="mb-8"><CropCalendar /></div>
-
         <FarmerStats
           totalProducts={totalProducts}
           activeProducts={activeProducts}
           totalOrders={totalOrders}
           totalRevenue={totalRevenue}
         />
+
+        <div className="grid lg:grid-cols-2 gap-6 mb-8 min-w-0">
+          <div className="min-w-0"><WeatherWidget /></div>
+          <div className="min-w-0"><CropCalendar /></div>
+        </div>
 
         <FarmerProductsTable
           products={products}

@@ -45,8 +45,8 @@ const ResetPassword = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-md">
+    <div className="min-h-screen flex items-center justify-center premium-hero bg-background p-4">
+      <Card className="w-full max-w-md shadow-medium">
         <CardHeader>
           <CardTitle>Yangi parol o'rnatish</CardTitle>
           <CardDescription>Yangi parolingizni kiriting.</CardDescription>

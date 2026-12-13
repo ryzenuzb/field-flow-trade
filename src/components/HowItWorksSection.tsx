@@ -39,13 +39,13 @@ const HowItWorksSection = () => {
   ];
 
   return (
-    <section id="how-it-works" className="py-20 bg-gradient-to-b from-background to-primary/5">
+    <section data-reveal id="how-it-works" className="py-20 bg-gradient-to-b from-background to-primary/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-14">
           <Badge className="mb-4 bg-primary/10 text-primary border-primary/20">
             🌾 Qanday ishlaydi
           </Badge>
-          <h2 className="text-4xl lg:text-5xl font-poppins font-bold text-foreground mb-4">
+          <h2 className="text-3xl lg:text-4xl font-poppins font-semibold text-foreground mb-4">
             Biz <span className="gradient-text">qanday ishlaymiz?</span>
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -61,18 +61,18 @@ const HowItWorksSection = () => {
                 key={i}
                 className={`relative h-full overflow-hidden transition-transform hover:-translate-y-1 ${
                   block.featured
-                    ? "border-primary/40 bg-primary/5 shadow-lg"
+                    ? "border-primary/20 bg-card shadow-soft"
                     : "border-border bg-card"
                 }`}
               >
-                <CardContent className="p-8">
+                <CardContent className="p-5 sm:p-8">
                   <div className="flex items-center gap-4 mb-5">
                     <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/25 to-primary/10 flex items-center justify-center text-primary shrink-0">
                       <Icon className="w-7 h-7" />
                     </div>
                     <div>
                       <Badge variant="secondary" className="mb-1">{block.badge}</Badge>
-                      <h3 className="text-2xl font-poppins font-semibold text-foreground">
+                      <h3 className="text-xl sm:text-2xl font-poppins font-semibold text-foreground">
                         {block.title}
                       </h3>
                     </div>

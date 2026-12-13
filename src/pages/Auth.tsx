@@ -198,8 +198,8 @@ const Auth = () => {
 
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background to-accent/20 p-4">
-      <div className="w-full max-w-md space-y-6">
+    <div className="min-h-screen flex items-center justify-center premium-hero bg-background p-4">
+      <div className="w-full max-w-md space-y-6 py-10">
         {/* User Type Selection */}
         <div className="flex justify-center gap-4">
           <Button
@@ -220,7 +220,7 @@ const Auth = () => {
           </Button>
         </div>
 
-        <Card className={userType === "farmer" ? "border-farm/50 shadow-lg shadow-farm/10" : ""}>
+        <Card className={userType === "farmer" ? "border-farm/50 shadow-soft shadow-farm/10" : ""}>
           <CardHeader>
             <CardTitle className="text-2xl text-center flex items-center justify-center gap-2">
               {userType === "farmer" && <Tractor className="w-6 h-6 text-farm" />}
@@ -360,7 +360,7 @@ const Auth = () => {
 
                 <TabsContent value="signin">
                   <form onSubmit={(e) => handleSignIn(e, true)} className="space-y-4">
-                    <div className="p-3 bg-farm/10 rounded-lg border border-farm/20 mb-4">
+                    <div className="p-3 bg-farm/10 rounded-xl border border-farm/20 mb-4">
                       <p className="text-sm text-muted-foreground">
                         🌾 Fermer sifatida kiring va o'z mahsulotlaringizni boshqaring
                       </p>
@@ -401,7 +401,7 @@ const Auth = () => {
 
                 <TabsContent value="signup">
                   <form onSubmit={(e) => handleSignUp(e, true)} className="space-y-4">
-                    <div className="p-3 bg-farm/10 rounded-lg border border-farm/20 mb-4">
+                    <div className="p-3 bg-farm/10 rounded-xl border border-farm/20 mb-4">
                       <p className="text-sm text-muted-foreground">
                         🚜 Fermer sifatida ro'yxatdan o'ting va mahsulotlaringizni sotishni boshlang
                       </p>

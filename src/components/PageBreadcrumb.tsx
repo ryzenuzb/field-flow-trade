@@ -24,6 +24,9 @@ const routeNames: Record<string, string> = {
   "/support": "Qo‘llab-quvvatlash",
   "/terms": "Foydalanish qoidalari",
   "/privacy": "Maxfiylik",
+  "/leaderboard": "Reyting",
+  "/forgot-password": "Parolni tiklash",
+  "/reset-password": "Yangi parol",
 };
 
 export function PageBreadcrumb() {
@@ -44,7 +47,7 @@ export function PageBreadcrumb() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
       <Breadcrumb>
         <BreadcrumbList>
           {crumbs.map((crumb, index) => {

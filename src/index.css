@@ -1,235 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* FarmTrade Design System - Agricultural Theme */
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap');
-
 @layer base {
   :root {
-    /* Agricultural Color Palette */
-    --background: 45 20% 97%;
-    --foreground: 25 30% 15%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 25 30% 15%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 25 30% 15%;
-
-    /* Primary - Fresh Green */
-    --primary: 142 70% 45%;
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 142 60% 55%;
-    --primary-dark: 142 80% 35%;
-
-    /* Secondary - Earth Brown */
-    --secondary: 35 25% 88%;
-    --secondary-foreground: 25 30% 25%;
-    --secondary-rich: 35 40% 25%;
-
-    /* Accent - Sky Blue */
-    --accent: 200 80% 85%;
-    --accent-foreground: 200 90% 25%;
-    --accent-vibrant: 200 85% 60%;
-
-    /* Payment brand tokens */
-    --pay-click: 202 100% 44%;
-    --pay-click-foreground: 0 0% 100%;
-    --pay-payme: 154 68% 44%;
-    --pay-payme-foreground: 0 0% 100%;
-    --pay-uzum: 265 78% 55%;
-    --pay-uzum-foreground: 0 0% 100%;
-
-    --muted: 45 15% 92%;
-    --muted-foreground: 25 15% 45%;
-
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 45 15% 88%;
-    --input: 45 15% 94%;
-    --ring: 142 70% 45%;
-
-    /* Agricultural Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(142 70% 45%), hsl(142 60% 55%));
-    --gradient-earth: linear-gradient(135deg, hsl(35 40% 25%), hsl(25 30% 35%));
-    --gradient-sky: linear-gradient(135deg, hsl(200 85% 60%), hsl(200 80% 75%));
-    --gradient-field: linear-gradient(180deg, hsl(142 50% 85%), hsl(45 40% 90%));
-
-    /* Shadows */
-    --shadow-soft: 0 2px 8px hsl(25 30% 15% / 0.08);
-    --shadow-medium: 0 4px 16px hsl(25 30% 15% / 0.12);
-    --shadow-strong: 0 8px 32px hsl(25 30% 15% / 0.16);
-    --shadow-green: 0 4px 16px hsl(142 70% 45% / 0.2);
-
-    --radius: 0.5rem;
-
-    /* Farm colors */
-    --farm: 142 70% 45%;
-    --farm-dark: 142 80% 35%;
-    --farm-light: 142 60% 55%;
-
-    --sidebar-background: 0 0% 98%;
-
-    --sidebar-foreground: 240 5.3% 26.1%;
-
-    --sidebar-primary: 240 5.9% 10%;
-
-    --sidebar-primary-foreground: 0 0% 98%;
-
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 80 33% 97%; --foreground: 150 27% 13%;
+    --card: 0 0% 100%; --card-foreground: 150 27% 13%;
+    --popover: 0 0% 100%; --popover-foreground: 150 27% 13%;
+    --primary: 155 54% 15%; --primary-foreground: 0 0% 100%;
+    --primary-light: 158 72% 31%; --primary-dark: 155 55% 12%;
+    --secondary: 81 35% 92%; --secondary-foreground: 155 40% 20%; --secondary-rich: 155 54% 15%;
+    --accent: 82 71% 77%; --accent-foreground: 155 54% 15%; --accent-vibrant: 158 72% 31%;
+    --muted: 80 20% 94%; --muted-foreground: 150 10% 40%;
+    --destructive: 0 72% 48%; --destructive-foreground: 0 0% 100%;
+    --border: 100 16% 87%; --input: 100 16% 85%; --ring: 158 72% 31%;
+    --pay-click: 202 100% 44%; --pay-click-foreground: 0 0% 100%;
+    --pay-payme: 154 68% 38%; --pay-payme-foreground: 0 0% 100%;
+    --pay-uzum: 265 78% 55%; --pay-uzum-foreground: 0 0% 100%;
+    --farm: 155 54% 15%; --farm-dark: 155 55% 12%; --farm-light: 158 72% 31%;
+    --radius: 1rem;
+    --gradient-primary: linear-gradient(135deg,hsl(var(--primary)),hsl(var(--primary-light)));
+    --gradient-earth: linear-gradient(135deg,hsl(var(--secondary-rich)),hsl(var(--primary-dark)));
+    --gradient-sky: linear-gradient(135deg,hsl(var(--accent-vibrant)),hsl(var(--primary-light)));
+    --gradient-field: linear-gradient(180deg,hsl(var(--secondary)),hsl(var(--background)));
+    --shadow-soft: 0 4px 24px hsl(var(--foreground) / .035);
+    --shadow-medium: 0 12px 40px hsl(var(--foreground) / .07);
+    --shadow-strong: 0 24px 70px hsl(var(--foreground) / .12);
+    --shadow-green: 0 8px 28px hsl(var(--primary) / .12);
+    --sidebar-background: 0 0% 100%; --sidebar-foreground: 150 27% 13%;
+    --sidebar-primary: 155 54% 15%; --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 81 35% 92%; --sidebar-accent-foreground: 155 40% 20%;
+    --sidebar-border: 100 16% 87%; --sidebar-ring: 158 72% 31%;
   }
-
   .dark {
-    --background: 25 20% 8%;
-    --foreground: 45 20% 92%;
-
-    --card: 25 15% 12%;
-    --card-foreground: 45 20% 92%;
-
-    --popover: 25 15% 12%;
-    --popover-foreground: 45 20% 92%;
-
-    --primary: 142 70% 45%;
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 142 60% 55%;
-    --primary-dark: 142 80% 35%;
-
-    --secondary: 25 15% 18%;
-    --secondary-foreground: 45 15% 80%;
-    --secondary-rich: 35 30% 45%;
-
-    --accent: 200 30% 18%;
-    --accent-foreground: 200 60% 75%;
-    --accent-vibrant: 200 70% 50%;
-
-    --muted: 25 10% 16%;
-    --muted-foreground: 25 15% 55%;
-
-    --destructive: 0 70% 45%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 25 10% 20%;
-    --input: 25 10% 18%;
-    --ring: 142 70% 45%;
-
-    --farm: 142 70% 45%;
-    --farm-dark: 142 80% 35%;
-    --farm-light: 142 60% 55%;
-
-    --sidebar-background: 25 15% 10%;
-    --sidebar-foreground: 45 15% 85%;
-    --sidebar-primary: 142 70% 45%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 25 10% 16%;
-    --sidebar-accent-foreground: 45 15% 85%;
-    --sidebar-border: 25 10% 20%;
-    --sidebar-ring: 142 70% 45%;
+    --background: 155 25% 7%; --foreground: 80 20% 94%;
+    --card: 155 22% 10%; --card-foreground: 80 20% 94%;
+    --popover: 155 22% 10%; --popover-foreground: 80 20% 94%;
+    --primary: 148 45% 65%; --primary-foreground: 155 54% 12%;
+    --primary-light: 158 50% 55%; --primary-dark: 155 55% 12%;
+    --secondary: 155 20% 15%; --secondary-foreground: 80 20% 90%; --secondary-rich: 155 40% 13%;
+    --accent: 82 40% 26%; --accent-foreground: 82 65% 82%; --accent-vibrant: 158 50% 55%;
+    --muted: 155 18% 14%; --muted-foreground: 140 12% 67%;
+    --border: 155 15% 21%; --input: 155 15% 25%; --ring: 148 45% 65%;
+    --farm: 148 45% 65%; --farm-light: 158 50% 55%;
+    --sidebar-background: 155 22% 10%; --sidebar-foreground: 80 20% 94%;
+    --sidebar-primary: 148 45% 65%; --sidebar-primary-foreground: 155 54% 12%;
+    --sidebar-accent: 155 20% 15%; --sidebar-accent-foreground: 80 20% 90%;
+    --sidebar-border: 155 15% 21%; --sidebar-ring: 148 45% 65%;
   }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground font-inter antialiased; }
+  h1,h2,h3 { letter-spacing: -.035em; text-wrap: balance; }
+  ::selection { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 }
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-
-  body {
-    @apply bg-background text-foreground font-inter;
-  }
-}
-
 @layer components {
-  /* Farm-themed button variants */
-  .btn-farm {
-    @apply bg-gradient-to-r from-primary to-primary-light text-primary-foreground 
-           shadow-lg hover:shadow-green transform hover:scale-105 transition-all duration-200
-           font-medium rounded-lg px-6 py-3;
-  }
-  
-  .btn-earth {
-    @apply bg-gradient-to-r from-secondary-rich to-secondary-foreground text-white
-           shadow-md hover:shadow-medium transform hover:scale-105 transition-all duration-200
-           font-medium rounded-lg px-6 py-3;
-  }
-
-  .btn-sky {
-    @apply bg-gradient-to-r from-accent-vibrant to-accent-foreground text-white
-           shadow-md hover:shadow-medium transform hover:scale-105 transition-all duration-200
-           font-medium rounded-lg px-6 py-3;
-  }
-
-  /* Product cards */
-  .product-card {
-    @apply bg-card rounded-xl shadow-soft hover:shadow-medium transition-all duration-300
-           border border-border p-4 hover:scale-[1.02] cursor-pointer;
-  }
-
-  /* Farm section backgrounds */
-  .section-field {
-    @apply bg-gradient-to-b from-green-50 to-emerald-50;
-  }
-
-  .section-earth {
-    @apply bg-gradient-to-r from-amber-50 to-orange-50;
-  }
-
-  /* Text animations */
-  .fade-in {
-    @apply animate-[fadeIn_0.6s_ease-out];
-  }
-
-  .slide-up {
-    @apply animate-[slideUp_0.8s_ease-out];
-  }
+  .btn-farm { @apply bg-primary text-primary-foreground shadow-soft font-medium rounded-xl px-6 py-3 hover:bg-primary/90; transition: background-color .2s,box-shadow .2s,transform .2s; }
+  .btn-farm:hover { transform: translateY(-1px); box-shadow: var(--shadow-green); }
+  .btn-earth { @apply bg-secondary-rich text-primary-foreground font-medium rounded-xl px-6 py-3 hover:opacity-90; }
+  .btn-sky { @apply bg-accent-vibrant text-primary-foreground font-medium rounded-xl px-6 py-3 hover:opacity-90; }
+  .product-card { @apply bg-card rounded-2xl border border-border shadow-soft; transition: transform .2s,box-shadow .2s,border-color .2s; }
+  .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-medium); border-color: hsl(var(--primary) / .25); }
+  .section-field { background: var(--gradient-field); }
+  .section-earth { @apply bg-secondary/40; }
+  .premium-hero { @apply relative overflow-hidden; background: radial-gradient(ellipse at 80% 40%,hsl(var(--accent) / .35),transparent 58%); }
+  .hero-scene { @apply relative flex items-center justify-center; perspective: 1000px; min-height: 470px; }
+  .field-orbit { @apply absolute rounded-full border border-primary/10; width: 92%; aspect-ratio: 1; transform: rotateX(62deg) rotateZ(-20deg); }
+  .field-orbit:nth-child(2) { width: 115%; border-style: dashed; }
+  .field-model { width: 86%; color: hsl(var(--primary-light)); filter: drop-shadow(0 35px 22px hsl(var(--primary) / .14)); animation: fieldDrift 9s ease-in-out infinite; }
+  .scene-label { @apply absolute flex items-center gap-3 rounded-2xl border border-border bg-card/90 p-3 text-sm shadow-medium backdrop-blur-sm; }
+  .scene-label strong { @apply block text-foreground font-semibold; }
+  .scene-label span { @apply text-muted-foreground text-xs; }
+  .eyebrow { @apply text-xs uppercase tracking-[0.18em] font-semibold text-primary; }
+  .premium-footer { @apply bg-secondary-rich text-primary-foreground; }
+  .premium-footer a:hover { @apply underline underline-offset-4; }
+  .premium-footer a:focus-visible { outline-color: hsl(var(--accent)); }
+  .ai-workspace { height: clamp(560px,75svh,760px); @apply flex flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-medium; }
 }
-
 @layer utilities {
-  /* Custom animations */
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes slideUp {
-    from { opacity: 0; transform: translateY(40px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
-  }
-
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  /* Gradient text */
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary to-primary-light bg-clip-text text-transparent;
-  }
-
-  /* Farm shadows */
-  .shadow-green {
-    box-shadow: var(--shadow-green);
-  }
-
-  .shadow-soft {
-    box-shadow: var(--shadow-soft);
-  }
-
-  .shadow-medium {
-    box-shadow: var(--shadow-medium);
-  }
-
-  .shadow-strong {
-    box-shadow: var(--shadow-strong);
-  }
+  .gradient-text { @apply bg-gradient-to-r from-primary to-primary-light bg-clip-text text-transparent; }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-medium { box-shadow: var(--shadow-medium); }
+  .shadow-strong { box-shadow: var(--shadow-strong); }
+  .shadow-green { box-shadow: var(--shadow-green); }
+  .fade-in,.slide-up { animation: slideUp .7s ease-out both; }
+  .animate-float { animation: fieldDrift 8s ease-in-out infinite; }
+  .reveal-ready { transition: opacity .6s ease,transform .6s ease; }
+  .reveal-pending { opacity: 0; transform: translateY(18px); }
+  @keyframes slideUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+  @keyframes fieldDrift { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-12px) rotate(1deg); } }
+}
+@media (max-width:640px) {
+  .hero-scene { min-height:340px; }
+  .scene-label { padding:.65rem; }
+  .ai-workspace { height: min(720px,85svh); min-height: 500px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation:none !important; transition:none !important; }
+  .reveal-pending { opacity:1; transform:none; }
 }

@@ -10,14 +10,14 @@ interface FarmerStatsProps {
 
 export const FarmerStats = ({ totalProducts, activeProducts, totalOrders, totalRevenue }: FarmerStatsProps) => {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Jami mahsulotlar</CardTitle>
-          <Package className="h-4 w-4 text-muted-foreground" />
+          <Package className="h-5 w-5 text-primary" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold">{totalProducts}</div>
+          <div className="text-2xl font-semibold tracking-tight">{totalProducts}</div>
           <p className="text-xs text-muted-foreground">{activeProducts} faol</p>
         </CardContent>
       </Card>
@@ -25,10 +25,10 @@ export const FarmerStats = ({ totalProducts, activeProducts, totalOrders, totalR
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Buyurtmalar</CardTitle>
-          <ShoppingCart className="h-4 w-4 text-muted-foreground" />
+          <ShoppingCart className="h-5 w-5 text-primary" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold">{totalOrders}</div>
+          <div className="text-2xl font-semibold tracking-tight">{totalOrders}</div>
           <p className="text-xs text-muted-foreground">Jami buyurtmalar soni</p>
         </CardContent>
       </Card>
@@ -36,10 +36,10 @@ export const FarmerStats = ({ totalProducts, activeProducts, totalOrders, totalR
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Daromad</CardTitle>
-          <DollarSign className="h-4 w-4 text-muted-foreground" />
+          <DollarSign className="h-5 w-5 text-primary" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold">{totalRevenue.toLocaleString()} so'm</div>
+          <div className="text-2xl font-semibold tracking-tight">{totalRevenue.toLocaleString()} so'm</div>
           <p className="text-xs text-muted-foreground">Jami daromad</p>
         </CardContent>
       </Card>
@@ -47,10 +47,10 @@ export const FarmerStats = ({ totalProducts, activeProducts, totalOrders, totalR
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">O'rtacha</CardTitle>
-          <TrendingUp className="h-4 w-4 text-muted-foreground" />
+          <TrendingUp className="h-5 w-5 text-primary" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold">
+          <div className="text-2xl font-semibold tracking-tight">
             {totalOrders > 0 ? Math.round(totalRevenue / totalOrders).toLocaleString() : 0} so'm
           </div>
           <p className="text-xs text-muted-foreground">Har bir buyurtma</p>

@@ -245,7 +245,7 @@ const FarmerApplication = () => {
                 <div className="w-16 h-16 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-4">
                   <CheckCircle className="w-8 h-8 text-green-600" />
                 </div>
-                <h2 className="text-2xl font-bold text-foreground mb-2">
+                <h2 className="text-2xl font-semibold text-foreground mb-2">
                   Siz allaqachon fermer sifatida tasdiqlangansiz!
                 </h2>
                 <p className="text-muted-foreground mb-6">
@@ -273,7 +273,7 @@ const FarmerApplication = () => {
           <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
             <Tractor className="w-8 h-8 text-primary" />
           </div>
-          <h1 className="text-3xl font-bold text-foreground mb-2">
+          <h1 className="text-3xl font-semibold text-foreground mb-2">
             Fermer Bo'lish Uchun Ariza
           </h1>
           <p className="text-muted-foreground max-w-xl mx-auto">
@@ -332,7 +332,7 @@ const FarmerApplication = () => {
 
                 <div className="space-y-2">
                   <Label htmlFor="document">Hujjat Yuklash *</Label>
-                  <div className="border-2 border-dashed border-border rounded-lg p-6 text-center hover:border-primary/50 transition-colors">
+                  <div className="border-2 border-dashed border-border rounded-xl p-6 text-center hover:border-primary/50 transition-colors">
                     <Input
                       id="document"
                       type="file"
@@ -423,7 +423,7 @@ const FarmerApplication = () => {
                   {existingVerifications.map((verification) => (
                     <div
                       key={verification.id}
-                      className="p-4 border border-border rounded-lg space-y-2"
+                      className="p-4 border border-border rounded-xl space-y-2"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-medium text-foreground">
