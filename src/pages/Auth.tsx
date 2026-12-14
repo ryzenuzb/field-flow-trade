@@ -105,13 +105,6 @@ const Auth = () => {
 
         localStorage.removeItem("pending_referral");
 
-        if (isFarmer) {
-          const { error: roleError } = await supabase.rpc("assign_farmer_role", {
-            user_id_param: data.user.id,
-          });
-          if (roleError) console.error("Error assigning farmer role:", roleError);
-        }
-
         toast({
           title: "Ro'yxatdan o'tish muvaffaqiyatli!",
           description: isFarmer

@@ -1,3 +1,4 @@
+import { VerificationDocumentButton } from "@/components/VerificationDocumentButton";
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -58,7 +59,7 @@ export const SellerVerificationPanel = ({ verifications, onRefresh }: SellerVeri
         });
 
         if (roleError) {
-          console.error("Error assigning farmer role:", roleError);
+          throw roleError;
         }
       }
 
@@ -194,15 +195,7 @@ export const SellerVerificationPanel = ({ verifications, onRefresh }: SellerVeri
               {selectedVerification.document_url && (
                 <div>
                   <p className="text-sm text-muted-foreground mb-2">Hujjat</p>
-                  <a
-                    href={selectedVerification.document_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary hover:underline flex items-center gap-1"
-                  >
-                    <FileText className="h-4 w-4" />
-                    Hujjatni ko'rish
-                  </a>
+                  <VerificationDocumentButton documentPath={selectedVerification.document_url} />
                 </div>
               )}
 

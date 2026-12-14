@@ -1,10 +1,9 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
+import { corsHeaders } from "npm:@supabase/supabase-js@2.120.0/cors";
+import { authenticateCronRequest } from "../_shared/cron-auth.ts";
+import { requireRole, jsonResponse } from "../_shared/require-role.ts";
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -12,6 +11,13 @@ serve(async (req) => {
   }
 
   try {
+    // A public/anon key is not a schedule credential. Validate the managed secret or an admin session.
+    const cronDenied = authenticateCronRequest(req);
+    if (cronDenied) {
+      const denied = await requireRole(req, ["admin", "sub_admin"]);
+      if (denied) return denied;
+    }
+    if (req.method !== "POST") return jsonResponse({ error: "Faqat POST ruxsat etilgan" }, 405);
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
@@ -64,7 +70,7 @@ serve(async (req) => {
   } catch (error: unknown) {
     console.error("Daily metrics error:", error);
     return new Response(
-      JSON.stringify({ error: error instanceof Error ? error.message : "Unknown error" }),
+      JSON.stringify({ error: "Statistikani hisoblab bo'lmadi" }),
       { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 500 }
     );
   }

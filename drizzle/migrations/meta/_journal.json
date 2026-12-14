@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797232438649,
+      "tag": "0000_secure_farmer_role_and_verification_documents",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797232655305,
+      "tag": "0001_verify_farmer_role_authorization",
+      "breakpoints": true
+    }
+  ]
+}

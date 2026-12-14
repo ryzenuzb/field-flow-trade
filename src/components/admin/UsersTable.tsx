@@ -143,10 +143,7 @@ export const UsersTable = ({ users, onRefresh, isMainAdmin = false, isSubAdmin =
     try {
       const { error } = await supabase.functions.invoke("send-block-notification", {
         body: {
-          email: user.email,
-          fullName: user.full_name,
-          blockReason: reason,
-          isBlocked: isBlocked,
+          userId: user.user_id,
         },
       });
 

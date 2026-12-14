@@ -1,18 +1,13 @@
+import { createClient } from "npm:@supabase/supabase-js@2.120.0";
+import { corsHeaders } from "npm:@supabase/supabase-js@2.120.0/cors";
+import { z } from "npm:zod@3";
+import { requireRole, jsonResponse } from "../_shared/require-role.ts";
 import { Resend } from "https://esm.sh/resend@2.0.0";
 
 const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
-
-interface BlockNotificationRequest {
-  email: string;
-  fullName: string;
-  blockReason?: string;
-  isBlocked: boolean;
-}
+const BodySchema = z.object({ userId: z.string().uuid() }).strict();
+const escapeHtml = (text: string) => text.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
 
 const handler = async (req: Request): Promise<Response> => {
   // Handle CORS preflight requests
@@ -21,14 +16,19 @@ const handler = async (req: Request): Promise<Response> => {
   }
 
   try {
-    const { email, fullName, blockReason, isBlocked }: BlockNotificationRequest = await req.json();
-
-    console.log(`Sending ${isBlocked ? 'block' : 'unblock'} notification to:`, email);
-
-    // Validate required fields
-    if (!email || !fullName) {
-      throw new Error("Email va ism majburiy");
-    }
+    const denied = await requireRole(req, ["admin"]);
+    if (denied) return denied;
+    if (req.method !== "POST") return jsonResponse({ error: "Faqat POST ruxsat etilgan" }, 405);
+    const parsed = BodySchema.safeParse(await req.json().catch(() => null));
+    if (!parsed.success) return jsonResponse({ error: "Foydalanuvchi noto'g'ri ko'rsatilgan" }, 400);
+    const client = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+    const { data: profile, error } = await client.from("profiles")
+      .select("email,full_name,is_blocked,block_reason").eq("user_id", parsed.data.userId).single();
+    if (error || !profile?.email) return jsonResponse({ error: "Foydalanuvchi topilmadi" }, 404);
+    const email = profile.email;
+    const fullName = escapeHtml(profile.full_name ?? "Foydalanuvchi");
+    const blockReason = escapeHtml(profile.block_reason ?? "");
+    const isBlocked = profile.is_blocked === true;
 
     const subject = isBlocked 
       ? "FarmTrade - Hisobingiz bloklandi" 
@@ -115,16 +115,16 @@ const handler = async (req: Request): Promise<Response> => {
       html: htmlContent,
     });
 
-    console.log("Block notification email sent successfully:", emailResponse);
+    if (emailResponse.error) throw new Error("Email delivery failed");
 
-    return new Response(JSON.stringify({ success: true, data: emailResponse }), {
+    return new Response(JSON.stringify({ success: true }), {
       status: 200,
       headers: { "Content-Type": "application/json", ...corsHeaders },
     });
   } catch (error: any) {
     console.error("Error in send-block-notification function:", error);
     return new Response(
-      JSON.stringify({ error: error.message }),
+      JSON.stringify({ error: "Xabarni yuborib bo'lmadi" }),
       {
         status: 500,
         headers: { "Content-Type": "application/json", ...corsHeaders },

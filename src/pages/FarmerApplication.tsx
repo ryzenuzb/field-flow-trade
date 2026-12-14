@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { VerificationDocumentButton } from "@/components/VerificationDocumentButton";
 import Navigation from "@/components/ui/navigation";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
@@ -143,15 +144,10 @@ const FarmerApplication = () => {
       const fileName = `${user.id}/${verificationType}-${Date.now()}.${fileExt}`;
       
       const { error: uploadError, data: uploadData } = await supabase.storage
-        .from("product-images")
+        .from("verification-documents")
         .upload(fileName, document);
 
       if (uploadError) throw uploadError;
-
-      // Get public URL
-      const { data: { publicUrl } } = supabase.storage
-        .from("product-images")
-        .getPublicUrl(fileName);
 
       // Create verification record
       const { error: insertError } = await supabase
@@ -159,7 +155,7 @@ const FarmerApplication = () => {
         .insert({
           user_id: user.id,
           verification_type: verificationType,
-          document_url: publicUrl,
+          document_url: fileName,
           notes: notes.trim() || null,
           status: "pending",
         });
@@ -448,15 +444,7 @@ const FarmerApplication = () => {
                       )}
                       
                       {verification.document_url && (
-                        <a
-                          href={verification.document_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-sm text-primary hover:underline flex items-center gap-1"
-                        >
-                          <FileText className="w-3 h-3" />
-                          Hujjatni ko'rish
-                        </a>
+                        <VerificationDocumentButton documentPath={verification.document_url} />
                       )}
                     </div>
                   ))}
