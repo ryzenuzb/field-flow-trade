@@ -1,8 +1,9 @@
-import { ArrowRight, Sprout, Users, MessageCircle, Bot, Star, TrendingUp } from "lucide-react";
+import { ArrowRight, Sprout, Users, MessageCircle, Bot, Star, TrendingUp, Store, Layers, ChartNoAxesCombined, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import AgriculturalScene from "@/components/AgriculturalScene";
+import floatingFarm from "@/assets/floating-farm.webp.asset.json";
 import ScrollReveal from "@/components/ScrollReveal";
 import Navigation from "@/components/ui/navigation";
 import AIAssistant from "@/components/AIAssistant";
@@ -61,20 +62,30 @@ const Index = () => {
       <SubAdminPanel />
       
       <ScrollReveal />
-      <section className="premium-hero">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 items-center gap-6 lg:gap-12 py-14 lg:py-24">
-          <div className="relative z-10">
-            <Badge variant="outline" className="mb-7 border-primary/15 bg-card/80 text-primary px-4 py-2 gap-2"><Sprout className="w-3.5 h-3.5" /> Fermerlar uchun #1 Platforma</Badge>
-            <p className="eyebrow mb-4">FARMTRADE · YANGI AVLOD DEHQONCHILIGI</p>
-            <h1 className="text-[clamp(2.8rem,5vw,4.6rem)] leading-[1.08] font-poppins font-semibold mb-7">Tabiatdan ilhom.<br /><span className="gradient-text">Kelajak uchun</span><br />imkoniyat.</h1>
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-lg mb-8">Fermerlar va bog'bonlar uchun zamonaviy savdo-sotiq platformasi. Mahsulotlaringizni soting, yangi xaridorlar toping va AI yordamchi bilan muvaffaqiyatga erishing.</p>
+      <section className="premium-hero farm-hero" aria-label="FarmTrade imkoniyatlari">
+        <img src={floatingFarm.url} alt="" aria-hidden="true" loading="eager" decoding="async" width="1792" height="1008" className="farm-hero-art" />
+        <div className="farm-hero-shade" aria-hidden="true" />
+        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-[7%]">
+        <div className="farm-hero-main grid lg:grid-cols-[43%_57%] items-center">
+          <div className="farm-hero-copy relative z-10">
+            <Badge variant="outline" className="mb-5 border-primary-light/10 bg-secondary/90 text-foreground px-4 py-2 gap-2"><Sprout className="w-4 h-4 text-primary-light" /> Fermerlar uchun #1 Platforma</Badge>
+            <p className="eyebrow mb-4"><span className="text-primary-light">FARMTRADE</span> · <span className="text-muted-foreground">YANGI AVLOD DEHQONCHILIGI</span></p>
+            <h1 className="farm-hero-title font-inter font-bold mb-5">Tabiatdan ilhom.<br /><span className="text-primary-light">Kelajak uchun</span><br />imkoniyat.</h1>
+            <p className="text-base text-muted-foreground leading-relaxed max-w-md mb-7">Fermerlar va bog'bonlar uchun zamonaviy savdo va aqlli dehqonchilik platformasi. Mahsulotlaringizni soting, xaridorlar toping va AI yordamida rivojlaning.</p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <Button onClick={() => navigate('/auth')} className="btn-farm h-12 px-6">Hoziroq Boshlash <ArrowRight className="ml-2 w-4 h-4" /></Button>
-              <Button onClick={() => navigate('/marketplace')} variant="outline" className="h-12 px-6 bg-card">Bozorni Ko'rish</Button>
+              <Button onClick={() => navigate('/auth')} className="h-12 px-6 bg-primary-light text-primary-foreground hover:bg-primary-light/90 shadow-green">Hoziroq Boshlash <ArrowRight className="ml-2 w-4 h-4" /></Button>
+              <Button onClick={() => navigate('/marketplace')} variant="outline" className="h-12 px-5 bg-card/80 border-foreground/25"><Store className="mr-2 w-4 h-4" />Bozorni Ko'rish</Button>
             </div>
-            <div className="flex flex-wrap gap-x-5 gap-y-2 mt-8 text-xs text-muted-foreground"><span className="flex items-center gap-1.5"><Sprout size={14} className="text-primary" /> To'g'ridan-to'g'ri savdo</span><span className="flex items-center gap-1.5"><Bot size={14} className="text-primary" /> AI bilan maslahat</span></div>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 mt-7 text-sm text-muted-foreground"><span className="flex items-center gap-2"><Sprout size={18} className="text-primary-light" /> To'g'ridan-to'g'ri savdo</span><span className="flex items-center gap-2"><Sparkles size={18} className="text-primary-light" /> AI bilan maslahat</span></div>
           </div>
           <AgriculturalScene />
+        </div>
+        <div className="farm-feature-strip grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+          <a href="#ai-assistant" className="farm-feature-link"><span className="farm-feature-icon"><Sprout /></span><span><strong>Agro maslahat</strong><small>AI asosida tavsiyalar</small></span></a>
+          <Link to="/soil-check" className="farm-feature-link"><span className="farm-feature-icon"><Layers /></span><span><strong>Tuproq tahlili</strong><small>Hosildorlikni oshiring</small></span></Link>
+          <Link to="/marketplace" className="farm-feature-link"><span className="farm-feature-icon"><Store /></span><span><strong>Mahsulot savdosi</strong><small>Keng bozorda soting</small></span></Link>
+          <Link to="/leaderboard" className="farm-feature-link"><span className="farm-feature-icon"><ChartNoAxesCombined /></span><span><strong>Rivojlanish va daromad</strong><small>Fermerligingizni kengaytiring</small></span></Link>
+        </div>
         </div>
       </section>
 

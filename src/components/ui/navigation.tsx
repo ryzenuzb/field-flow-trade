@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetTrigger, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { NotificationBell } from "@/components/NotificationBell";
@@ -76,9 +76,9 @@ const Navigation = () => {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="bg-background/95 backdrop-blur-sm border-b border-border sticky top-0 z-50 ">
+    <nav className="bg-card/95 backdrop-blur-md border-b border-border/40 sticky top-0 z-50 ">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex justify-between items-center h-16 gap-3">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-2">
             <div className="w-10 h-10 bg-gradient-to-r from-primary to-primary-light rounded-lg flex items-center justify-center">
@@ -97,9 +97,9 @@ const Navigation = () => {
                 <Link
                   key={item.name}
                   to={item.href}
-                  className={`px-3 py-2 rounded-xl font-inter font-medium transition-all duration-200 flex items-center space-x-2 ${
+                  className={`px-3 py-2.5 rounded-full text-sm whitespace-nowrap font-inter font-medium transition-all duration-200 flex items-center space-x-2 ${
                     isActive(item.href)
-                      ? "bg-primary text-primary-foreground shadow-green"
+                      ? "bg-primary-light/15 text-primary-light"
                       : "text-foreground hover:bg-primary/10 hover:text-primary"
                   }`}
                 >
@@ -115,7 +115,7 @@ const Navigation = () => {
             <ThemeToggle />
             {isAuthenticated && <NotificationBell userId={userId} />}
             {isFarmer && (
-              <Badge variant="secondary" className="bg-accent text-accent-foreground">
+              <Badge variant="secondary" className="bg-primary-light text-primary-foreground rounded-full px-3 py-1">
                 Fermer
               </Badge>
             )}
@@ -147,6 +147,8 @@ const Navigation = () => {
                 </Button>
               </SheetTrigger>
               <SheetContent side="right" className="w-[280px] sm:w-[350px]">
+                <SheetTitle className="sr-only">FarmTrade menyusi</SheetTitle>
+                <SheetDescription className="sr-only">Platforma bo‘limlariga o‘tish va hisobni boshqarish.</SheetDescription>
                 <div className="flex flex-col space-y-4 mt-8">
                   <div className="flex items-center space-x-2 pb-4 border-b border-border">
                     <div className="w-8 h-8 bg-gradient-to-r from-primary to-primary-light rounded-lg flex items-center justify-center">

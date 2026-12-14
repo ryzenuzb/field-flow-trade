@@ -1,8 +1,6 @@
-# Premium AgriTech redesign
+# Reference-based homepage design
 
-- [ ] Shared semantic design system, accessible controls and restrained motion.
-- [ ] Navigation, homepage and lightweight agricultural 3D scene.
-- [ ] Marketplace cards, filters and assistant presentation.
-- [ ] Farmer dashboard and remaining page consistency.
-- [ ] Desktop/mobile, keyboard, reduced-motion, dark-mode and build checks.
-- [ ] Signed-in buyer/farmer/admin visual checks (requires appropriate authorized accounts).
+- [x] Optimized floating-farm illustration, Uzbek glass labels and navigation styling.
+- [x] Four quick links while preserving existing homepage features and access rules.
+- [x] Desktop/mobile, dark-mode, reduced-motion, image loading and primary navigation checks.
+- [ ] Signed-in role-specific visual checks (requires authorized buyer/farmer/admin accounts).
