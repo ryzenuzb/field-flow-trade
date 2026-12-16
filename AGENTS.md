@@ -7,3 +7,4 @@ Use the shared Help page for public FAQ, support, terms, and privacy routes so f
 - Verification files live in the private verification-documents bucket; store object paths and issue short-lived signed links for owners/reviewers, never public URLs.
 - Farmer role assignment requires an administrator and an approved verification; signup never assigns seller privileges.
 - Shared require-role.ts validates identity and stored roles for privileged handlers; run Deno authorization tests with --no-config --no-lock --node-modules-dir=none to avoid frontend dependency resolution.
+- Signup feedback must distinguish empty-identity duplicate responses from new accounts and active sessions; never claim an email was sent for an existing confirmed account.

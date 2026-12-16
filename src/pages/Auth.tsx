@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Tractor, User, Gift } from "lucide-react";
+import { signupFeedback } from "@/lib/signup-feedback";
 
 
 const PHONE_RE = /^\+?998\d{9}$/;
@@ -17,6 +18,7 @@ const Auth = () => {
   const { toast } = useToast();
   const [searchParams] = useSearchParams();
   const [loading, setLoading] = useState(false);
+  const [signupNotice, setSignupNotice] = useState<ReturnType<typeof signupFeedback> | null>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [fullName, setFullName] = useState("");
@@ -97,21 +99,21 @@ const Auth = () => {
 
       if (error) throw error;
 
-      if (data.user) {
-        await supabase
-          .from("profiles")
-          .update({ phone: cleanPhone, location })
-          .eq("user_id", data.user.id);
+      const feedback = signupFeedback(data);
+      setSignupNotice(feedback);
+
+      if (data.user && data.user.identities?.length !== 0) {
+        if (data.session) {
+          await supabase
+            .from("profiles")
+            .update({ phone: cleanPhone, location })
+            .eq("user_id", data.user.id);
+        }
 
         localStorage.removeItem("pending_referral");
 
-        toast({
-          title: "Ro'yxatdan o'tish muvaffaqiyatli!",
-          description: isFarmer
-            ? "Emailingizga yuborilgan havolani ochib, hisobingizni tasdiqlang. Shundan so'ng kirishingiz mumkin."
-            : "Emailingizga yuborilgan havolani ochib, hisobingizni tasdiqlang. Shundan so'ng kirishingiz mumkin.",
-        });
       }
+      toast(feedback);
     } catch (error: unknown) {
       toast({ title: "Xatolik", description: authErrorMessage(error), variant: "destructive" });
     } finally {
@@ -181,6 +183,7 @@ const Auth = () => {
   };
 
   const resetForm = () => {
+    setSignupNotice(null);
     setEmail("");
     setPassword("");
     setFullName("");
@@ -474,6 +477,18 @@ const Auth = () => {
                   </form>
                 </TabsContent>
               </Tabs>
+            )}
+            {signupNotice && (
+              <div role="status" className="mt-4 rounded-xl border bg-muted/40 p-4 space-y-2">
+                <p className="font-medium">{signupNotice.title}</p>
+                <p className="text-sm text-muted-foreground">{signupNotice.description}</p>
+                <Button type="button" variant="outline" className="w-full whitespace-normal h-auto" disabled={loading} onClick={resendConfirmation}>
+                  Tasdiqlash xatini qayta yuborish
+                </Button>
+                <Button type="button" variant="link" className="w-full h-auto" onClick={() => navigate("/forgot-password")}>
+                  Parolni unutdingizmi?
+                </Button>
+              </div>
             )}
           </CardContent>
         </Card>
