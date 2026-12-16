@@ -98,13 +98,13 @@ serve(async (req) => {
     const buyerAllowed = ['cancelled', 'delivered', 'disputed'];
     const adminAllowed = ['refunded', 'cancelled'];
 
-    if (!isAdmin) {
-      if (isSeller && !sellerAllowed.includes(body.status)) {
-        throw new Error("Bu statusni o'rnatish huquqingiz yo'q");
-      }
-      if (isBuyer && !buyerAllowed.includes(body.status)) {
-        throw new Error("Bu statusni o'rnatish huquqingiz yo'q");
-      }
+    const sellerCanUpdate = isSeller && sellerAllowed.includes(body.status);
+    const buyerCanUpdate = isBuyer && buyerAllowed.includes(body.status);
+    const adminCanUpdate = isAdmin === true && adminAllowed.includes(body.status);
+
+    // An administrator who is also a seller does not gain extra financial privileges.
+    if (!sellerCanUpdate && !buyerCanUpdate && !adminCanUpdate) {
+      throw new Error("Bu statusni o'rnatish huquqingiz yo'q");
     }
 
     // Build update object

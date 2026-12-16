@@ -5,6 +5,11 @@
 - [x] Desktop/mobile, dark-mode, reduced-motion, image loading and primary navigation checks.
 - [ ] Signed-in role-specific visual checks (requires authorized buyer/farmer/admin accounts).
 
+# Selected security fixes — 2026-12-16 batch
+- [ ] Inspect and fix only the 30 selected findings; leave every unselected finding unchanged.
+- [ ] Run targeted authorization, database and browser checks for the changed paths.
+- [ ] Rescan and update the selected findings' statuses.
+
 # Selected security fixes
 - [x] Restrict farmer-role assignment; database regression checks passed.
 - [x] Secure block emails and daily statistics; replace legacy daily schedule with managed authentication.

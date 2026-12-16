@@ -75,6 +75,23 @@ const OrderHistory = () => {
       return;
     }
 
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("is_blocked")
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (profile?.is_blocked) {
+      toast({
+        title: "Hisob bloklangan",
+        description: "Buyurtmalar ma'lumotlariga kirish cheklangan",
+        variant: "destructive",
+      });
+      await supabase.auth.signOut();
+      navigate("/auth");
+      return;
+    }
+
     // Check if user is a farmer
     const { data: roles } = await supabase
       .from('user_roles')

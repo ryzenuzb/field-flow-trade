@@ -150,14 +150,12 @@ const Admin = () => {
         return;
       }
 
-      // Check if main admin
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("email")
-        .eq("user_id", user.id)
-        .maybeSingle();
+      // Main-admin status comes from the protected account record, not editable profile data.
+      const { data: mainAdminResult, error: mainAdminError } = await supabase
+        .rpc("is_main_admin", { _user_id: user.id });
+      if (mainAdminError) throw mainAdminError;
 
-      const isMain = hasAdminRole && profile?.email === "admin@gmail.com";
+      const isMain = hasAdminRole && mainAdminResult === true;
       setIsMainAdmin(isMain);
       setIsSubAdmin(hasSubAdminRole && !isMain);
       setIsAdmin(true);

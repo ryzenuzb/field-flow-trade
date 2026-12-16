@@ -40,6 +40,24 @@ serve(async (req) => {
       throw new Error("Unauthorized");
     }
 
+    const [{ data: isFarmer }, { data: accountProfile }] = await Promise.all([
+      serviceClient.rpc('has_role', { _user_id: user.id, _role: 'farmer' }),
+      serviceClient.from('profiles').select('is_blocked').eq('user_id', user.id).maybeSingle(),
+    ]);
+
+    if (isFarmer === true) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Fermerlar bozordan buyurtma bera olmaydi" }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 403 }
+      );
+    }
+    if (accountProfile?.is_blocked === true) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Bloklangan hisob buyurtma bera olmaydi" }),
+        { headers: { ...corsHeaders, "Content-Type": "application/json" }, status: 403 }
+      );
+    }
+
     // Check rate limit (10 orders per minute)
     const { data: canProceed } = await serviceClient.rpc('check_rate_limit', {
       p_user_id: user.id,

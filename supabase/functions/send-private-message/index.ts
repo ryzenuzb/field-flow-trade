@@ -72,7 +72,7 @@ serve(async (req) => {
 
     // Create direct chat if needed
     if (!roomId && body.other_user_id) {
-      const { data: newRoomId, error: chatError } = await serviceClient.rpc(
+      const { data: newRoomId, error: chatError } = await supabaseClient.rpc(
         'create_or_get_direct_chat',
         { other_user_id: body.other_user_id }
       );
@@ -83,7 +83,7 @@ serve(async (req) => {
 
     // Create order chat if needed
     if (!roomId && body.order_id) {
-      const { data: newRoomId, error: chatError } = await serviceClient.rpc(
+      const { data: newRoomId, error: chatError } = await supabaseClient.rpc(
         'create_order_chat',
         { p_order_id: body.order_id }
       );

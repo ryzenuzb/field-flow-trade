@@ -27,17 +27,45 @@ serve(async (req) => {
       throw new Error('Unauthorized');
     }
 
+    const [{ data: isFarmer }, { data: accountProfile }] = await Promise.all([
+      supabaseClient.rpc('has_role', { _user_id: user.id, _role: 'farmer' }),
+      supabaseClient.from('profiles').select('is_blocked').eq('user_id', user.id).maybeSingle(),
+    ]);
+    if (isFarmer === true) {
+      return new Response(JSON.stringify({ success: false, error: 'Fermerlar bozordan buyurtma bera olmaydi' }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 403,
+      });
+    }
+    if (accountProfile?.is_blocked === true) {
+      return new Response(JSON.stringify({ success: false, error: 'Bloklangan hisob buyurtma bera olmaydi' }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 403,
+      });
+    }
+
     const { product_id, quantity } = await req.json();
+    if (!product_id || !Number.isInteger(quantity) || quantity < 1 || quantity > 10000) {
+      return new Response(JSON.stringify({ success: false, error: "Noto'g'ri mahsulot yoki miqdor" }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400,
+      });
+    }
 
     // Get product details
     const { data: product, error: productError } = await supabaseClient
       .from('products')
       .select('*')
       .eq('id', product_id)
+      .eq('is_active', true)
+      .is('deleted_at', null)
       .single();
 
     if (productError || !product) {
       throw new Error('Product not found');
+    }
+
+    if (product.seller_id === user.id) {
+      return new Response(JSON.stringify({ success: false, error: "O'z mahsulotingizni sotib ololmaysiz" }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 403,
+      });
     }
 
     // Check stock

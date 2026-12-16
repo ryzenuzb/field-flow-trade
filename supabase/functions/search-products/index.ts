@@ -49,7 +49,6 @@ serve(async (req) => {
       .from('products')
       .select(`
         *,
-        profiles:seller_id (full_name, location),
         reviews:reviews (rating)
       `, { count: 'exact' })
       .eq('is_active', true)
@@ -58,7 +57,16 @@ serve(async (req) => {
 
     // Apply filters
     if (params.query) {
-      query = query.or(`title.ilike.%${params.query}%,description.ilike.%${params.query}%`);
+      // Treat the term as text, never as PostgREST filter syntax or SQL wildcards.
+      const searchText = params.query
+        .trim()
+        .slice(0, 100)
+        .replace(/[%,_()."\\]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      if (searchText) {
+        query = query.or(`title.ilike.%${searchText}%,description.ilike.%${searchText}%`);
+      }
     }
 
     if (params.category && params.category !== 'all') {
@@ -88,6 +96,16 @@ serve(async (req) => {
 
     if (error) throw error;
 
+    const sellerIds = [...new Set((data || []).map(product => product.seller_id))];
+    const { data: publicProfiles, error: profilesError } = sellerIds.length
+      ? await supabaseClient
+          .from('public_profiles')
+          .select('user_id, full_name, location')
+          .in('user_id', sellerIds)
+      : { data: [], error: null };
+    if (profilesError) throw profilesError;
+    const profileMap = new Map((publicProfiles || []).map(profile => [profile.user_id, profile]));
+
     // Calculate average ratings
     const productsWithRatings = data?.map(product => {
       const reviews = product.reviews || [];
@@ -97,6 +115,7 @@ serve(async (req) => {
       
       return {
         ...product,
+        profiles: profileMap.get(product.seller_id) || null,
         avg_rating: avgRating ? Math.round(avgRating * 10) / 10 : null,
         review_count: reviews.length,
         reviews: undefined // Remove raw reviews from response

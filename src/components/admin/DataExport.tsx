@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/select";
 import { Download, FileSpreadsheet, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { convertToCSV } from "@/lib/csv";
 
 interface DataExportProps {
   users: any[];
@@ -21,21 +22,6 @@ export const DataExport = ({ users, products, orders }: DataExportProps) => {
   const [exportType, setExportType] = useState<string>("users");
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
-
-  const convertToCSV = (data: any[], headers: string[]): string => {
-    const headerRow = headers.join(",");
-    const dataRows = data.map((item) =>
-      headers.map((header) => {
-        const value = item[header];
-        if (value === null || value === undefined) return "";
-        if (typeof value === "string" && value.includes(",")) {
-          return `"${value.replace(/"/g, '""')}"`;
-        }
-        return String(value);
-      }).join(",")
-    );
-    return [headerRow, ...dataRows].join("\n");
-  };
 
   const downloadCSV = (csv: string, filename: string) => {
     const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8;" });
