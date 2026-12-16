@@ -12,9 +12,6 @@ interface Message {
   sender_id: string;
   content: string;
   created_at: string;
-  profiles?: {
-    full_name: string;
-  };
 }
 
 const Chat = () => {
@@ -52,22 +49,7 @@ const Chat = () => {
 
       if (messagesError) throw messagesError;
 
-      const { data: profilesData, error: profilesError } = await supabase
-        .from('profiles')
-        .select('user_id, full_name');
-
-      if (profilesError) throw profilesError;
-
-      const profilesMap = new Map(
-        profilesData?.map(p => [p.user_id, p]) || []
-      );
-
-      const enrichedMessages = messagesData?.map(msg => ({
-        ...msg,
-        profiles: profilesMap.get(msg.sender_id)
-      })) || [];
-      
-      setMessages(enrichedMessages);
+      setMessages(messagesData || []);
       setIsLoading(false);
       scrollToBottom();
     } catch (error: any) {
@@ -99,18 +81,7 @@ const Chat = () => {
 
           if (msgError || !newMsg) return;
 
-          const { data: profile } = await supabase
-            .from('profiles')
-            .select('user_id, full_name')
-            .eq('user_id', newMsg.sender_id)
-            .single();
-
-          const enrichedMsg = {
-            ...newMsg,
-            profiles: profile || undefined
-          };
-
-          setMessages(prev => [...prev, enrichedMsg]);
+          setMessages(prev => [...prev, newMsg]);
           scrollToBottom();
         }
       )
@@ -178,8 +149,8 @@ const Chat = () => {
       {/* Header */}
       <div className="bg-card border-b border-border px-4 sm:px-6 py-5 flex justify-between items-center gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-foreground">Umumiy suhbat</h1>
-          <p className="text-sm text-muted-foreground">Barcha foydalanuvchilar bilan suhbat</p>
+          <h1 className="text-2xl font-semibold text-foreground">Shaxsiy xabarlar</h1>
+          <p className="text-sm text-muted-foreground">Bu yerda faqat o‘zingiz yuborgan xabarlaringiz ko‘rinadi</p>
         </div>
         <Button onClick={handleLogout} variant="outline" size="sm">
           <LogOut className="h-4 w-4 mr-2" />
@@ -205,11 +176,6 @@ const Chat = () => {
                       : 'bg-muted text-foreground'
                   }`}
                 >
-                  {!isOwn && (
-                    <p className="text-xs font-semibold mb-1 opacity-80">
-                      {message.profiles?.full_name || 'Foydalanuvchi'}
-                    </p>
-                  )}
                   <p className="break-words">{message.content}</p>
                   <p className={`text-xs mt-1 ${
                     isOwn ? 'text-primary-foreground/70' : 'text-muted-foreground'
