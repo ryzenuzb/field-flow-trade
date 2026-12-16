@@ -6,9 +6,9 @@
 - [ ] Signed-in role-specific visual checks (requires authorized buyer/farmer/admin accounts).
 
 # Selected security fixes — 2026-12-16 batch
-- [ ] Inspect and fix only the 30 selected findings; leave every unselected finding unchanged.
-- [ ] Run targeted authorization, database and browser checks for the changed paths.
-- [ ] Rescan and update the selected findings' statuses.
+- [x] Fixed only the 30 selected findings across exports, orders, payments, chats, roles, rate limits and search; unselected findings unchanged.
+- [x] Passed 7 CSV tests and 6 authorization tests; verified farmer 403, blocked-order sign-out, chat/payment/profile denials, self-attributed logs and safe live search.
+- [x] Rescanned and updated all selected finding statuses; one unselected informational storage finding remains untouched.
 
 # Selected security fixes
 - [x] Restrict farmer-role assignment; database regression checks passed.
